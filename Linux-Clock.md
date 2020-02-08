@@ -27,9 +27,6 @@ The kernel needs to find out the actual frequency of the source during system bo
 **Programmable Interval Timer (PIT)**
 This clock generates timer interupt which notifies the kernel some time interval has elapsed. PIT issues this interupt forever at some fixed frequency established by the kernel which can range from 1ms to 10ms. 
 
-**CPU Local Timer**
-This is similar to PIT, but only sends interupt to the local CPU
-
 ```
 [    0.000000] hpet clockevent registered
 [    0.000000] tsc: Fast TSC calibration using PIT
@@ -38,6 +35,9 @@ This is similar to PIT, but only sends interupt to the local CPU
 [    0.000048] pid_max: default: 32768 minimum: 301
 
 ```
+**CPU Local Timer**
+This is similar to PIT, but only sends interupt to the local CPU
+
 
 **High Precision Event Timer (HPET)**
 Developed by jointly between Intel and Microsoft. Signal can be get from registers mapped to memory space so reading is slower than TSC. The counter is increased at least 100ns so better than PIT as signal for timer. 
