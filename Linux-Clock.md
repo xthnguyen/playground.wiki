@@ -4,18 +4,18 @@ Clocks that Linux supports
 RTC is independent of CPU and hardware chips, it continues to tick even when the PC is off, as it uses a battery to power
 Linux uses this clock to derive time and date
 RTC can send interupt on IRQ8 at certain frequencies 
-sudo clock --debug
-clock from util-linux 2.23.2
-Using /dev interface to clock.
-Last drift adjustment done at 0 seconds after 1969
-Last calibration done at 0 seconds after 1969
-Hardware clock is on UTC time
-Assuming hardware clock is kept in UTC time.
-Waiting for clock tick...
-...got clock tick
-Time read from Hardware Clock: 2020/02/08 10:11:19
-Hw clock time : 2020/02/08 10:11:19 = 1581156679 seconds since 1969
-Sat 08 Feb 2020 21:11:19 AEDT  -0.516630 seconds
+`sudo clock --debug`
+`clock from util-linux 2.23.2`
+`Using /dev interface to clock.`
+`Last drift adjustment done at 0 seconds after 1969`
+`Last calibration done at 0 seconds after 1969`
+`Hardware clock is on UTC time`
+`Assuming hardware clock is kept in UTC time.`
+`Waiting for clock tick...`
+`...got clock tick`
+`Time read from Hardware Clock: 2020/02/08 10:11:19`
+`Hw clock time : 2020/02/08 10:11:19 = 1581156679 seconds since 1969`
+`Sat 08 Feb 2020 21:11:19 AEDT  -0.516630 seconds`
 
 **Time Stamp Counter (TSC)**
 The micro processor can receive signal from external oscillator device via a CLK input pin 
