@@ -30,6 +30,15 @@ This clock generates timer interupt which notifies the kernel some time interval
 **CPU Local Timer**
 This is similar to PIT, but only sends interupt to the local CPU
 
+'''
+[    0.000000] hpet clockevent registered
+[    0.000000] tsc: Fast TSC calibration using PIT
+[    0.000000] tsc: Detected 2261.162 MHz processor
+[    0.000045] Calibrating delay loop (skipped), value calculated using timer frequency.. 4522.32 BogoMIPS (lpj=2261162)
+[    0.000048] pid_max: default: 32768 minimum: 301
+
+'''
+
 **High Precision Event Timer (HPET)**
 Developed by jointly between Intel and Microsoft. Signal can be get from registers mapped to memory space so reading is slower than TSC. The counter is increased at least 100ns so better than PIT as signal for timer. 
 
