@@ -107,4 +107,5 @@ Clock Event Device: lapic
 
 # References
 1. https://blog.fpmurphy.com/2009/07/linux-hpet-support.html
+2. https://0xax.gitbooks.io/linux-insides/content/Timers/linux-timers-6.html
 
