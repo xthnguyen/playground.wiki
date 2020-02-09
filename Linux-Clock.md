@@ -25,11 +25,11 @@ Data can be retrieved via TSC register with rdtsc instruction
 The kernel needs to find out the actual frequency of the source during system boot by counting the number of clock signals in a time interval around 5ms
 
 **Programmable Interval Timer (PIT)**
-This is a separated circuit from the CPU. This clock generates timer interupt which notifies the kernel some time interval has elapsed. PIT issues this interupt forever at some fixed frequency established by the kernel which can range from 1ms to 10ms. 
+This is a separated circuit from the CPU. This clock generates timer interrupt which notifies the kernel some time interval has elapsed. PIT issues this interrupt forever at some fixed frequency established by the kernel which can range from 1ms to 10ms. 
 
 
-**CPU Local Timer (LAPIC)**
-This is similar to PIT, but it is hardwired to each CPU core, hence it oscillates at the local CPU frequency (vs PIT uses standard frequency),  and only sends interupt to the local CPU
+**Advanced Programmable Interrupt Controller (APIC)/CPU Local Timer (LAPIC)**
+APIC can come with an LAPIC and an I/O APIC on system bus. LAPIC is similar to PIT, but it is hardwired to each CPU core, hence it oscillates at the local CPU frequency (vs PIT uses standard frequency),  and only sends interupt to the local CPU
 
 
 **High Precision Event Timer (HPET)**
@@ -43,8 +43,19 @@ If a system has HPET, physical PIT may not be used.
 [    0.000045] Calibrating delay loop (skipped), value calculated using timer frequency.. 4522.32 BogoMIPS (lpj=2261162)
 [    0.000048] pid_max: default: 32768 minimum: 301
 
+[    0.499156] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0, 0
+[    0.499161] hpet0: 4 comparators, 64-bit 14.318180 MHz counter
+[    0.501181] amd_nb: Cannot enumerate AMD northbridges
+[    0.501228] Switched to clocksource hpet
+
 ```
 
 **Powever Management Timer (ACPI)**
-This is prefered over TSC to lower battery power if required. 
+This is another clock device on motherboard, and is prefered over TSC to lower battery power if required. 
 
+Suppport clocks on an example system:
+```
+cat /sys/devices/system/clocksource/clocksource0/available_clocksource
+tsc hpet acpi_pm
+
+```
