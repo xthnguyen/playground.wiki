@@ -31,6 +31,10 @@ The kernel needs to find out the actual frequency of the source during system bo
 [    0.000045] Calibrating delay loop (skipped), value calculated using timer frequency.. 4522.32 BogoMIPS (lpj=2261162)
 [    0.000048] pid_max: default: 32768 minimum: 301
 
+
+[    1.976864] tsc: Refined TSC clocksource calibration: 2260.999 MHz
+[    1.976907] Switched to clocksource tsc
+
 ```
 
 **Programmable Interval Timer (PIT)**
