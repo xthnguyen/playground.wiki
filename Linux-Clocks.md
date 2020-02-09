@@ -24,6 +24,15 @@ The micro processor can receive signal from external oscillator device via a CLK
 Data can be retrieved via TSC register with rdtsc instruction
 The kernel needs to find out the actual frequency of the source during system boot by counting the number of clock signals in a time interval around 5ms
 
+```
+[    0.000000] hpet clockevent registered
+[    0.000000] tsc: Fast TSC calibration using PIT
+[    0.000000] tsc: Detected 2261.162 MHz processor
+[    0.000045] Calibrating delay loop (skipped), value calculated using timer frequency.. 4522.32 BogoMIPS (lpj=2261162)
+[    0.000048] pid_max: default: 32768 minimum: 301
+
+```
+
 **Programmable Interval Timer (PIT)**
 This is a separated circuit from the CPU. This clock generates timer interrupt which notifies the kernel some time interval has elapsed. PIT issues this interrupt forever at some fixed frequency established by the kernel which can range from 1ms to 10ms. 
 
@@ -38,10 +47,6 @@ If a system has HPET, physical PIT may not be used.
 
 ```
 [    0.000000] hpet clockevent registered
-[    0.000000] tsc: Fast TSC calibration using PIT
-[    0.000000] tsc: Detected 2261.162 MHz processor
-[    0.000045] Calibrating delay loop (skipped), value calculated using timer frequency.. 4522.32 BogoMIPS (lpj=2261162)
-[    0.000048] pid_max: default: 32768 minimum: 301
 
 [    0.499156] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0, 0
 [    0.499161] hpet0: 4 comparators, 64-bit 14.318180 MHz counter
