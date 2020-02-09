@@ -63,6 +63,10 @@ Suppport clocks on an example system:
 cat /sys/devices/system/clocksource/clocksource0/available_clocksource
 tsc hpet acpi_pm
 
+
+cat /boot/config-`uname -r` | grep HIGH_RES_TIMERS
+CONFIG_HIGH_RES_TIMERS=y
+
 cat /proc/timer_list | grep hpet
 Tick Device: mode:     1
 Broadcast device
@@ -96,3 +100,7 @@ Clock Event Device: lapic
  retries:        2573440
 
 ```
+
+# References
+1. https://blog.fpmurphy.com/2009/07/linux-hpet-support.html
+
