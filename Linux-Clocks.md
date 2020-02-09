@@ -63,4 +63,36 @@ Suppport clocks on an example system:
 cat /sys/devices/system/clocksource/clocksource0/available_clocksource
 tsc hpet acpi_pm
 
+cat /proc/timer_list | grep hpet
+Tick Device: mode:     1
+Broadcast device
+Clock Event Device: hpet
+ max_delta_ns:   149983013276
+ min_delta_ns:   13410
+ mult:           61496111
+ shift:          32
+ mode:           1
+ next_event:     9223372036854775807 nsecs
+ set_next_event: hpet_legacy_next_event
+ set_mode:       hpet_legacy_set_mode
+ event_handler:  tick_handle_oneshot_broadcast
+ retries:        0
+
+tick_broadcast_mask: 00000000
+tick_broadcast_oneshot_mask: 00000000
+
+Tick Device: mode:     1
+Per CPU device: 0
+Clock Event Device: lapic
+ max_delta_ns:   258347006412
+ min_delta_ns:   1805
+ mult:           35701486
+ shift:          32
+ mode:           3
+ next_event:     38871899203000000 nsecs
+ set_next_event: lapic_next_event
+ set_mode:       lapic_timer_setup
+ event_handler:  hrtimer_interrupt
+ retries:        2573440
+
 ```
