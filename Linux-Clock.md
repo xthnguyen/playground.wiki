@@ -25,7 +25,16 @@ Data can be retrieved via TSC register with rdtsc instruction
 The kernel needs to find out the actual frequency of the source during system boot by counting the number of clock signals in a time interval around 5ms
 
 **Programmable Interval Timer (PIT)**
-This clock generates timer interupt which notifies the kernel some time interval has elapsed. PIT issues this interupt forever at some fixed frequency established by the kernel which can range from 1ms to 10ms. 
+This is a separated circuit from the CPU. This clock generates timer interupt which notifies the kernel some time interval has elapsed. PIT issues this interupt forever at some fixed frequency established by the kernel which can range from 1ms to 10ms. 
+
+
+**CPU Local Timer (LAPIC)**
+This is similar to PIT, but it is hardwired to each CPU core, hence it oscillates at the local CPU frequency (vs PIT uses standard frequency),  and only sends interupt to the local CPU
+
+
+**High Precision Event Timer (HPET)**
+Developed by jointly between Intel and Microsoft. Signal can be get from registers mapped to memory space so reading is slower than TSC. The counter is increased at least 100ns so better than PIT as signal for timer. 
+If a system has HPET, physical PIT may not be used.
 
 ```
 [    0.000000] hpet clockevent registered
@@ -35,12 +44,6 @@ This clock generates timer interupt which notifies the kernel some time interval
 [    0.000048] pid_max: default: 32768 minimum: 301
 
 ```
-**CPU Local Timer**
-This is similar to PIT, but only sends interupt to the local CPU
-
-
-**High Precision Event Timer (HPET)**
-Developed by jointly between Intel and Microsoft. Signal can be get from registers mapped to memory space so reading is slower than TSC. The counter is increased at least 100ns so better than PIT as signal for timer. 
 
 **Powever Management Timer (ACPI)**
 This is prefered over TSC to lower battery power if required. 
