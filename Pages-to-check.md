@@ -1,0 +1,1 @@
+1. https://spcl.inf.ethz.ch/Research/Parallel_Programming/Atomics/
