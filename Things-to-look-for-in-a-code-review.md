@@ -14,6 +14,14 @@
 * Avoid a public copy/move constructor or assignment operator for a base class to avoid chance of slicing. Provide a public virtual Clone method and a protected copy constructor instead
 * Prefer struct to tuple/pair for more useful names
 * For function parameters, prefer input parameteres before output, use const for reference types
+using unique_ptr in function to pass ownership
+* Declare nonexcept in move constructor may offer benefit when using in vector.resize(), and uses std::is_nothrow_move_constructible for conditional nonexcept
+* Prefer using static_cast explicitly when converting type, also use arithmetic conversion like int64{x} if possible
+* Prefer int rather than unsigned types
+* Not to define macros in header file
+* Prefer sizeof(varName) than sizeof(type)
+
+
 
 
 
