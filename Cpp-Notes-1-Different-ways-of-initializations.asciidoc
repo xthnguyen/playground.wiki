@@ -9,21 +9,44 @@ size_t i {}; // same as above
 ----
 
 C++ has the concepts of default initialization, value initialization, and zero initialization.
-.Table Title
-[cols=">,>,a"]
+
+[cols=">,>,a,a"]
 |===
-|Init Methods|Description | Examples
+|Init Methods|Description |Examples |Gotchas
 
 |Default
 |For class type: default constructor is used +
 For non-class and non-array: no initialization +
 For array type: each element is default initialized. 
-|Cell in column 2, row 1
+|
+[source,cpp]
+----
+T t;
+int i;
+----
+|
 
 |Value
-|For class type: the object is zero initialized and then default initialized if default constructors (not user provided) are available +
+|Value initialization attempts to use default initialization first if there is user defined constructor, + 
+if no user defined constructor, it fallbacks to zero initialization. In details: +
+
+ 
+For class type: the object is zero initialized and then default initialized if default constructors (not user provided) are available +
 For non class type and non-array: fallback to zero initialized +
 For array: each element is value initialized
+|
+[source,cpp]
+----
+int i{};
+T t{};
+T t = T();
+T t = T{};
+
+struct A {  
+A() : t() {}
+T t;
+};
+----
 |
 [source,cpp]
 ----
@@ -46,5 +69,10 @@ B b{};
 For class type: base class and its data members are zero initialized +
 For array: each element is zero initialized
 What special: this is _applied to static and thread local variables_ before any other initialization!
-|Cell in column 2, row 2
+|
+[source,cpp]
+----
+static int i;
+----
+|
 |===
