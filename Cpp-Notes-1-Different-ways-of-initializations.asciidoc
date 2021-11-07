@@ -10,6 +10,7 @@ size_t i {}; // same as above
 
 C++ has the concepts of default initialization, value initialization, and zero initialization.
 .Table Title
+[cols=">,>,a"]
 |===
 |Init Methods|Description | Examples
 
@@ -23,7 +24,16 @@ For array type: each element is default initialized.
 |For class type: the object is zero initialized and then default initialized if default constructors (not user provided) are available +
 For non class type and non-array: fallback to zero initialized +
 For array: each element is zero initialized
-|Cell in column 2, row 2
+|
+[source,cpp]
+----
+struct A { int x; };
+struct B { B(); int x; };
+B::B() = default;
+A a{}; // a.x = 0 as no user defined constructor
+B b{}; // b.x is not initialized
+
+----
 
 |Zero
 |For scalar: initialize to 0 +
