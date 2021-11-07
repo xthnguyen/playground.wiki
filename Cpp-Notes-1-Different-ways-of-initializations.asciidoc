@@ -1,0 +1,34 @@
+C++ is notorious in provide "too" many ways of how to initialize an object.
+
+[source,cpp]
+----
+size_t i = 0;
+size_t i {0}; // same as above
+size_t i {}; // same as above 
+
+----
+
+C++ has the concepts of default initialization, value initialization, and zero initialization.
+.Table Title
+|===
+|Init Methods|Description | Examples
+
+|Default
+|For class type: default constructor is used +
+For non-class and non-array: no initialization +
+For array type: each element is default initialized. 
+|Cell in column 2, row 1
+
+|Value
+|For class type: the object is zero initialized and then default initialized if default constructors (not user provided) are available +
+For non class type and non-array: fallback to zero initialized +
+For array: each element is zero initialized
+|Cell in column 2, row 2
+
+|Zero
+|For scalar: initialize to 0 +
+For class type: base class and its data members are zero initialized +
+For array: each element is zero initialized
+What special: this is _applied to static and thread local variables_ before any other initialization!
+|Cell in column 2, row 2
+|===

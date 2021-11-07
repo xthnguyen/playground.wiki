@@ -1,1 +1,0 @@
-C++ is notorious in provide "too" many ways of how to initialize an object.
