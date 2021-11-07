@@ -23,15 +23,21 @@ For array type: each element is default initialized.
 |Value
 |For class type: the object is zero initialized and then default initialized if default constructors (not user provided) are available +
 For non class type and non-array: fallback to zero initialized +
-For array: each element is zero initialized
+For array: each element is value initialized
 |
 [source,cpp]
 ----
 struct A { int x; };
 struct B { B(); int x; };
 B::B() = default;
-A a{}; // a.x = 0 as no user defined constructor
-B b{}; // b.x is not initialized
+A a{}; 
+/// a.x = 0 as no user defined constructor
+/// a was zero initialized
+
+B b{}; 
+/// b.x is not initialized
+/// b was not zero initialized 
+/// and default constructor does not initialize x
 
 ----
 
