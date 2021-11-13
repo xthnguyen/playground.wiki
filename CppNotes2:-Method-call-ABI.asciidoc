@@ -46,3 +46,6 @@ Noted the assembly generated for fwd_call and fwd_call2
         mov     edi, ebx
         call    B::fwd_call2(int, int, A&) [clone .isra.2]
 ----
+
+Sample https://godbolt.org/z/d6jEMnTeW
+
