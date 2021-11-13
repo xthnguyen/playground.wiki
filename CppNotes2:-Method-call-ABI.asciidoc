@@ -1,0 +1,48 @@
+We can avoid reloading values to register if we carefully keep the same list of arguments when forwarding calls
+[source,cpp]
+----
+#include <iostream>
+
+class A {
+    public:
+     int __attribute__ ((noinline)) receive_call(int x, int y) { return x + y;}
+};
+
+
+class B {
+public:
+int __attribute__ ((noinline)) fwd_call(A& a, int x, int y) { return a.receive_call(x, y); }
+int __attribute__ ((noinline)) fwd_call2(int x, int y, A& a ) { return a.receive_call(x, y); }
+};
+
+int main()
+{
+ 
+ int x;
+ int y;
+ std::cin >> x;
+ std::cin >> y;
+
+B b{};
+A a{};
+int z = b. fwd_call(a, x, y);
+int z2 = b. fwd_call2(x, y,a);
+ std::cout << (z + z2) <<  std::endl;
+}
+
+----
+
+Noted the assembly generated for fwd_call and fwd_call2
+[source,asm]
+----
+.LVL6:
+        mov     ebp, DWORD PTR [rsp+12]
+        mov     ebx, DWORD PTR [rsp+8]
+        mov     esi, ebp
+        mov     edi, ebx
+        call    B::fwd_call(A&, int, int) [clone .isra.1]
+
+.LVL8:
+        mov     edi, ebx
+        call    B::fwd_call2(int, int, A&) [clone .isra.2]
+----
